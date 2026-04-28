@@ -14,8 +14,9 @@ class Plant:
         self.statistics = self.Statistics()
 
     @classmethod
-    def cr_anonym(cls) -> None:
-        return cls("unknown plant", 0.0, 0)
+    def cr_anonym(cls) -> "Plant":
+        unk = cls("unknown plant", 0.0, 0)
+        return unk
 
     def security(self, height: float, age: int, name: str) -> int:
         if height < 0 or age < 0:
@@ -68,7 +69,7 @@ class Plant:
             return True
         else:
             return False
-    
+
     class Statistics:
         def __init__(self) -> None:
             self._grow_cont = 0
@@ -100,7 +101,7 @@ class Seed(Flower):
     def __init__(self, name, height, age_old, color, seeds: int) -> None:
         super().__init__(name, height, age_old, color)
         self._seeds = seeds
-    
+
     def show(self):
         super().show()
         if self._bloomed is True:
@@ -154,38 +155,39 @@ class Vegetable(Plant):
 def show_stats(plant: Plant, type: str) -> None:
     print(f"[statistics for {plant._name}]")
     print(f"Stats: {plant.statistics._grow_cont} grow, "
-          f"{plant.statistics._age_cont} age, {plant.statistics._show_cont} show")
+          f"{plant.statistics._age_cont} age,"
+          f" {plant.statistics._show_cont} show")
     if type == "tree":
         print(f"{plant.statistics._shade_cont} shade")
 
 
-if __name__ == "__main__":
-    print("=== Garden statistic ===")
-    print("=== Check year-old")
-    days = 30
-    print(f"Is {days} days more than a year? -> {Plant.age_is_year(days)}")
-    days = 400
-    print(f"Is {days} days more than a year? -> {Plant.age_is_year(days)}")
-    rose = Flower("rose", 15, 10, "red")
-    print("")
-    print("=== Flower")
-    rose.show()
-    show_stats(rose, "flower")
-    print(f"[asking the {rose._name.lower()} to grow and bloom]")
-    rose.bloom()
-    rose.grow(8,1)
-    rose.show()
-    show_stats(rose, "flower")
-    print("")
-    print("=== Tree")
-    oak = Tree("oak", 200, 365, 5)
-    oak.show()
-    show_stats(oak, "tree")
-    print(f"[asking the {oak._name.lower()} to produce shade]")
-    oak.produce_shade()
-    show_stats(oak, "tree")
-    print("")
-    print("=== Anonymous")
-    unk = Plant.cr_anonym()
-    unk.show()
-    show_stats(oak, "unk")
+# if __name__ == "__main__":
+#     print("=== Garden statistic ===")
+#     print("=== Check year-old")
+#     days = 30
+#     print(f"Is {days} days more than a year? -> {Plant.age_is_year(days)}")
+#     days = 400
+#     print(f"Is {days} days more than a year? -> {Plant.age_is_year(days)}")
+#     rose = Flower("rose", 15, 10, "red")
+#     print("")
+#     print("=== Flower")
+#     rose.show()
+#     show_stats(rose, "flower")
+#     print(f"[asking the {rose._name.lower()} to grow and bloom]")
+#     rose.bloom()
+#     rose.grow(8,1)
+#     rose.show()
+#     show_stats(rose, "flower")
+#     print("")
+#     print("=== Tree")
+#     oak = Tree("oak", 200, 365, 5)
+#     oak.show()
+#     show_stats(oak, "tree")
+#     print(f"[asking the {oak._name.lower()} to produce shade]")
+#     oak.produce_shade()
+#     show_stats(oak, "tree")
+#     print("")
+#     print("=== Anonymous")
+#     unk = Plant.cr_anonym()
+#     unk.show()
+#     show_stats(oak, "unk")
